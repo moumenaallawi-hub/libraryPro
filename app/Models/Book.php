@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models\OrderItem;
 use App\Models\User;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 
 class Book extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'category_id',
         'title',
@@ -17,7 +19,8 @@ class Book extends Model
         'quantity',
         'price',
         'description',
-        'cover_image'
+        'cover_image',
+      
     ];
 
     public function category() {
@@ -31,7 +34,7 @@ class Book extends Model
     }
 
     public function favoritedBy() {
-        return $this->hasMany(User::class , 'favorites');
+        return $this->belongsToMany(User::class , 'favorites');
     }
     
     }

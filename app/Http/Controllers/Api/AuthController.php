@@ -23,6 +23,7 @@ class AuthController extends Controller
             'phone' => $validatedData['phone'],
             'password' => bcrypt($validatedData['password']),
             'role' => 'borrower', // Default role is 'borrower' if not provided
+            $validatedData['address'] ?? null,
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;//to generate token
@@ -66,7 +67,10 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();// شان إذا المستخدم فاتح من جهازين، ينعمل تسجيل خروج بس من الجهاز الحالي
-        return response()->json(['message' => 'Logged out successfully'], 200);
+        return response()->json([
+        'message' => 'Logged out successfully',
+        'status'=> true,
+        ], 200);
     }
     
 

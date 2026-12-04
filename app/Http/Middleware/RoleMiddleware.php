@@ -13,18 +13,20 @@ class RoleMiddleware
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
-    {
-        
-        return $next($request);
-    }
-
-      public function role(Request $request, Closure $next,String $role)
+    public function handle(Request $request, Closure $next, string $role): Response
     {
         if ($request->user() && $request->user()->role === $role) {
             return $next($request);
         }
 
-        return response()->json(['message' => 'Unauthorized'], 403);
+        return response()->json([
+        'status' => false,
+        'message' => 'Forbidden',
+        ], 403);
+        
     }
-}
+       
+    }
+
+        
+

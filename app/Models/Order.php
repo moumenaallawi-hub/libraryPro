@@ -12,7 +12,7 @@ class Order extends Model
         'status', 
         'payment_status',
         'delivery_location', 
-        ' payment_info',
+        'payment_info',
         'total_price'] ;
 
    protected function casts(): array
