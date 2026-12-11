@@ -4,7 +4,8 @@ namespace App\Models;
 
 use App\Models\Book;
 use App\Models\Order;
-use Illuminate\Support\Facades\Notification;
+use App\Models\Notification;
+//use Illuminate\Support\Facades\Notification;
 //use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,8 +15,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name','phone','password','role','address','avatar','fcm_token'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['name','phone','password','role','address','avatar','fcm_token','otp_code','otp_expires_at','phone_verified_at'])]
+#[Hidden(['password', 'remember_token', 'otp_code', 'otp_expires_at'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -31,8 +32,8 @@ class User extends Authenticatable
         
         return [
             'password' => 'hashed',
-            'price' => 'decimal:2',
-            'quantity' => 'integer'
+            'otp_expires_at' => 'datetime',
+            'phone_verified_at' => 'datetime',
         ];
     }
     

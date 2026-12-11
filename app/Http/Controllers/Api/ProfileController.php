@@ -31,6 +31,7 @@ class ProfileController extends Controller
                 'string',
                 'max:20',
                 Rule::unique('users', 'phone')->ignore($user->id),
+                'regex:/^\+9639\d{8}$/',
             ],
             'address' => 'sometimes|nullable|string|max:255',
             'fcm_token' => 'sometimes|nullable|string',

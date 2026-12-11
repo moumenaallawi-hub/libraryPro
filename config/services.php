@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'otp' => [
+        'default_code' => env('OTP_DEFAULT_CODE', '123456'),
+    ],
+
 ];
