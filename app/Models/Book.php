@@ -23,6 +23,13 @@ class Book extends Model
       
     ];
 
+    protected $appends = ['cover_image_url'];
+
+    public function getCoverImageUrlAttribute()
+    {
+        return $this->cover_image ? asset('storage/' . $this->cover_image) : null;
+    }
+
     public function category() {
         return $this->belongsTo(Category ::class);
     
