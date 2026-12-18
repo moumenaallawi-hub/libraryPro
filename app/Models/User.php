@@ -15,7 +15,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name','phone','password','role','address','avatar','fcm_token','otp_code','otp_expires_at','phone_verified_at'])]
+#[Fillable(['name','phone','password','role','address','avatar','fcm_token','otp_code','otp_expires_at','phone_verified_at',
+'wallet_balance','can_pay_cash','cash_strikes'])]
 #[Hidden(['password', 'remember_token', 'otp_code', 'otp_expires_at'])]
 class User extends Authenticatable
 {
@@ -34,6 +35,9 @@ class User extends Authenticatable
             'password' => 'hashed',
             'otp_expires_at' => 'datetime',
             'phone_verified_at' => 'datetime',
+            'wallet_balance' => 'decimal:2',
+            'can_pay_cash' => 'boolean',
+            'cash_strikes' => 'integer',
         ];
     }
     

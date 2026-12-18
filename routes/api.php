@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\ProfileController;
-use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\WalletController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -30,6 +32,12 @@ Route::get('/profile', [ProfileController::class, 'show']);
 Route::patch('/profile', [ProfileController::class, 'update']);
 
 
+Route::get('/orders', [OrderController::class, 'index']);
+Route::post('/orders', [OrderController::class, 'store']);
+Route::get('/orders/{order}', [OrderController::class, 'show']);
+Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel']);
+
+
 Route::middleware('role:owner')->group(function ()
 { 
 
@@ -40,6 +48,12 @@ Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
 Route::post('/books', [BookController::class, 'store']);
 Route::patch('/books/{book}', [BookController::class, 'update']);
 Route::delete('/books/{book}', [BookController::class, 'destroy']);
+
+
+Route::post('/users/{user}/wallet/deposit', [WalletController::class, 'deposit']);
+
+Route::post('/users/{user}/wallet/deposit', [WalletController::class, 'deposit']);
+Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
 
 
 });

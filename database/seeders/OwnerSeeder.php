@@ -26,6 +26,7 @@ class OwnerSeeder extends Seeder
                 'name' => 'Test Borrower',
                 'password' => '12345678',
                 'role' => 'borrower',
+                'wallet_balance' => 50000,
                 'address' => 'Damascus',
                 'phone_verified_at' => now(),
             ]

@@ -11,14 +11,18 @@ class Order extends Model
         'user_id',
         'status', 
         'payment_status',
+        'payment_method',
         'delivery_location', 
         'payment_info',
-        'total_price'] ;
+        'total_price',
+        'payment_deadline'
+    ] ;
 
    protected function casts(): array
     {
         return [
             'total_price' => 'decimal:2',
+            'payment_deadline' => 'datetime',
         ];
     }
 

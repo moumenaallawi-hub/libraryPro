@@ -14,6 +14,7 @@ class OrderItem extends Model
         'quantity',
         'unit_price',
         'return_date',
+        'borrow_days'
     ];
 
     protected function casts(): array
@@ -21,6 +22,8 @@ class OrderItem extends Model
         return [
             'unit_price' => 'decimal:2',
             'return_date' => 'date',
+            'borrow_days' => 'integer',
+            'quantity' => 'integer',
         ];
     }
 
@@ -29,7 +32,7 @@ class OrderItem extends Model
     }
 
     public function book() {
-        return $this->belongsTo(Book::class);
+        return $this->belongsTo(Book::class)->withTrashed();
     }
 
 }
