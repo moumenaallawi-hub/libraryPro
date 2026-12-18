@@ -7,9 +7,11 @@ use App\Models\Book;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\User;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+//use Illuminate\Support\Facades\Notification;
 class OrderController extends Controller
 {
     public function store(Request $request)
@@ -126,6 +128,17 @@ class OrderController extends Controller
                 $orderItem->save();
             }
 
+            $owners = User::where('role', 'owner')->get();
+            foreach ($owners as $owner) {
+               Notification::create([
+               'user_id' => $owner->id,
+               'title' => 'New Order Received',
+               'body' => "Order #{$order->id} has been placed by {$user->name}.",
+               'type' => 'new_order',
+               'is_read' => false,
+              ]);
+            }
+
             DB::commit();
 
             return response()->json([
@@ -231,6 +244,16 @@ class OrderController extends Controller
                 ]);
             }
           }
+
+            if ($request->filled('status')) {
+              Notification::create([
+                'user_id' => $order->user_id,
+                'title' => 'Order Status Updated',
+                'body' => "Your order #{$order->id} status has been updated to {$order->status}.",
+                'type' => 'order_status',
+                'is_read' => false,
+                ]);
+            }  
   
           DB::commit();
 
@@ -315,6 +338,27 @@ class OrderController extends Controller
         }
 
         $order->update(['status' => 'cancelled']);
+
+        if ($user->role === 'owner') {
+           Notification::create([
+           'user_id' => $order->user_id,
+           'title' => 'Order Cancelled',
+           'body' => "Your order #{$order->id} has been cancelled by the library.",
+           'type' => 'order_status',
+           'is_read' => false,
+          ]);
+           } else {
+            $owners = User::where('role', 'owner')->get();
+              foreach ($owners as $owner) {
+               Notification::create([
+                'user_id' => $owner->id,
+                'title' => 'Order Cancelled',
+                'body' => "Order #{$order->id} has been cancelled by {$user->name}.",
+                'type' => 'order_status',
+                'is_read' => false,
+        ]);
+    }
+}
 
         DB::commit();
 

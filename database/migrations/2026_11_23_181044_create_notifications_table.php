@@ -16,8 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->text('body');
-            $table->enum('type', ['new_order', 'return_reminder']);
-            $table->boolean('is_read')->default(false);
+            $table->enum('type', ['new_order', 'order_status', 'return_reminder']);            $table->boolean('is_read')->default(false);
             $table->timestamps();
         });
     }

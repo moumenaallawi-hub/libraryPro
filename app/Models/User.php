@@ -7,7 +7,7 @@ use App\Models\Order;
 use App\Models\Notification;
 //use Illuminate\Support\Facades\Notification;
 //use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
+//use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,7 +20,7 @@ use Laravel\Sanctum\HasApiTokens;
 #[Hidden(['password', 'remember_token', 'otp_code', 'otp_expires_at'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable ,HasApiTokens;
    
     /**
@@ -51,6 +51,6 @@ class User extends Authenticatable
 
 
     public function favoriteBooks() {
-    return $this->belongsToMany(Book::class, 'favorites');
+    return $this->belongsToMany(Book::class, 'favorites')->withTimestamps();
     }
 }
