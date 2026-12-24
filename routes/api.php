@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 // Public routes
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:3,2');
 
 
 Route::get('/categories', [CategoryController::class, 'index']);
@@ -21,8 +21,8 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/books', [BookController::class, 'index']);
 Route::get('/books/{book}', [BookController::class, 'show']);
 
-Route::post('/verify-otp' , [AuthController::class, 'verifyOtp'])->middleware('throttle:5,1');
-Route::post('/resend-otp' , [AuthController::class, 'resendOtp'])->middleware('throttle:3,2');
+Route::post('/verify-pin' , [AuthController::class, 'verifyPin'])->middleware('throttle:5,1');
+Route::post('/resend-pin' , [AuthController::class, 'resendPin'])->middleware('throttle:3,2');
 
 // Protected routes
 Route::middleware('auth:sanctum')->group(function ()
