@@ -8,6 +8,7 @@ use App\Models\Book;
 class Category extends Model
 {
     protected $fillable = [
+        'name',
         'name_ar',
         'name_en',
     ];

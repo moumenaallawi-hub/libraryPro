@@ -20,8 +20,26 @@ class Book extends Model
         'price',
         'description',
         'cover_image',
+        'title_en',
+        'author_en',
+        'description_en',
+        'page_count',
+        'publication_year',
+        'rating',
       
     ];
+
+
+    protected function casts(): array
+    {
+        return [
+            'quantity' => 'integer',
+            'price' => 'decimal:2',
+            'page_count' => 'integer',
+            'publication_year' => 'integer',
+            'rating' => 'float',
+        ];
+    }
 
     protected $appends = ['cover_image_url'];
 
